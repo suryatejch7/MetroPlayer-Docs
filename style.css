@@ -79,6 +79,3 @@ footer { border-bottom: 0; border-top: 1px solid var(--edge); }
   .installer figure { order:1; }
   .installer ol, .installer p, .installer > div > a { order:2; }
 }
-
-.installer label:has(#direct) {display:block;margin-bottom:1.1rem;color:var(--mint);font-size:.95rem}
-#direct {accent-color:var(--coral);width:1rem;height:1rem;vertical-align:middle}
