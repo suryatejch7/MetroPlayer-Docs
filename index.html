@@ -14,7 +14,7 @@
 <header class="bar">
   <div class="wrap bar-inner">
     <a class="brand" href="#"><img src="assets/icon.png" width="32" height="32" alt=""> MetroPlayer</a>
-    <nav aria-label="Main navigation"><a href="#setup">Setup</a><a href="#troubleshooting">Troubleshooting</a><a href="#updates">Updates</a></nav>
+    <nav aria-label="Main navigation"><a href="#download">Download</a><a href="#setup">Setup</a><a href="#troubleshooting">Troubleshooting</a><a href="#updates">Updates</a></nav>
   </div>
 </header>
 <main class="wrap" id="main">
@@ -23,15 +23,77 @@
       <p class="eyebrow">Amazfit + Metrolist Music</p>
       <h1 id="title">Control your music from your wrist</h1>
       <p class="lede">Browse playlists, pick a song, and control Metrolist Music on your Android phone. Audio plays through your phone or its connected headphones or speakers.</p>
-      <div class="actions"><a class="button" href="#setup">Set up MetroPlayer</a><a href="#compatibility">Check feature availability</a></div>
+      <div class="actions"><a class="button" href="#download">Get MetroPlayer</a><a href="#setup">Set up your watch</a></div>
     </div>
     <figure><img src="assets/player.png" alt="MetroPlayer Now Playing screen with track details and playback buttons" width="360" height="360"><figcaption>Now Playing with sample music data</figcaption></figure>
+  </section>
+
+  <section id="download">
+    <p class="eyebrow">Free · Android · Preview 0.7.3</p>
+    <h2>Install on your watch</h2>
+    <div class="installer">
+      <div>
+        <label for="watch">Choose your exact watch model</label>
+        <select id="watch">
+          <option value="">Select a watch…</option>
+          <option value="70656faa17">Amazfit Active</option>
+<option value="30434b3bc7">Amazfit Active 2 (Round)</option>
+<option value="796540be5b">Amazfit Active 2 (Square)</option>
+<option value="30434b3bc7">Amazfit Active 2 NFC (Round)</option>
+<option value="796540be5b">Amazfit Active 2 NFC (Square)</option>
+<option value="30434b3bc7">Amazfit Active 3 Premium</option>
+<option value="ab907099d7">Amazfit Active Edge</option>
+<option value="81b8a87ca5">Amazfit Active Max</option>
+<option value="93f0111e5c">Amazfit Balance</option>
+<option value="81b8a87ca5">Amazfit Balance 2</option>
+<option value="81b8a87ca5">Amazfit Balance 2 XT</option>
+<option value="81b8a87ca5">Amazfit Balance 3</option>
+<option value="81b8a87ca5">Amazfit Balance 3 Ti</option>
+<option value="81b8a87ca5">Amazfit Balance Ultra</option>
+<option value="d6062dab9a">Amazfit Bip 5 Core</option>
+<option value="d6062dab9a">Amazfit Bip 5 Unity</option>
+<option value="796540be5b">Amazfit Bip 6</option>
+<option value="b04b5c1ecf">Amazfit Bip Max</option>
+<option value="b3d741d709">Amazfit Cheetah (Round)</option>
+<option value="0cfaed424c">Amazfit Cheetah (Square)</option>
+<option value="30434b3bc7">Amazfit Cheetah 2 Pro</option>
+<option value="81b8a87ca5">Amazfit Cheetah 2 Ultra</option>
+<option value="93f0111e5c">Amazfit Cheetah Pro</option>
+<option value="3562750bf1">Amazfit Falcon</option>
+<option value="d7dc98f078">Amazfit GTR 4</option>
+<option value="d7dc98f078">Amazfit GTR 4 Limited Edition</option>
+<option value="0cfaed424c">Amazfit GTS 4</option>
+<option value="81b8a87ca5">Amazfit T-Rex 3</option>
+<option value="30434b3bc7">Amazfit T-Rex 3 Pro (44mm)</option>
+<option value="81b8a87ca5">Amazfit T-Rex 3 Pro (48mm)</option>
+<option value="30434b3bc7">Amazfit T-Rex Dual Solar</option>
+<option value="b3d741d709">Amazfit T-Rex Ultra</option>
+<option value="81b8a87ca5">Amazfit T-Rex Ultra 2</option>
+<option value="93f0111e5c">Cheetah Pro Kelvin Kiptum</option>
+<option value="796540be5b">Rome</option>
+        </select>
+        <noscript>Enable JavaScript to select a model and display its QR code.</noscript>
+        <ol>
+          <li>Pair your watch in Zepp. Go to <strong>Profile → Settings → About</strong> and tap the Zepp icon seven times.</li>
+          <li>Open <strong>Developer Mode → Scan</strong> in Zepp. Scan the model QR from another screen and confirm installation.</li>
+          <li>Check <strong>Library → Connection</strong> for version 0.7.3, then <a href="#setup">connect Metrolist</a>.</li>
+        </ol>
+        <p class="muted">This is a community-hosted preview. Installation may vary by firmware and Zepp version. If your model is missing or the scan fails, check the Zepp App Store for MetroPlayer.</p>
+        <a href="install/share.png" download="MetroPlayer-Download.png">Save QR to share this page</a>
+      </div>
+      <figure id="code" aria-live="polite">
+        <img src="assets/player.png" alt="" width="272" height="272">
+        <figcaption>Select a model to see its install QR.</figcaption>
+        <a hidden download>Save install QR</a>
+      </figure>
+    </div>
+    <script src="install/picker.js"></script>
   </section>
 
   <section id="setup">
     <h2>Set up MetroPlayer</h2>
     <ol class="steps">
-      <li><h3>Pair your watch and install the apps</h3><p>Pair a supported Amazfit watch with Zepp on Android. MetroPlayer requires Zepp OS <strong>API level 3.0 or later</strong>. Install MetroPlayer from your watch’s app store when it’s available for your device and region. Install Metrolist Music on the same phone and check that it plays music and has a <strong>Remote API</strong> setting.</p><a href="https://github.com/MetrolistGroup/Metrolist">Get Metrolist Music</a></li>
+      <li><h3>Pair your watch and install the apps</h3><p>Pair a supported Amazfit watch with Zepp on Android. MetroPlayer requires Zepp OS <strong>API level 3.0 or later</strong>. Install MetroPlayer from the Zepp App Store if available or use the <a href="#download">preview QR</a>. Install Metrolist Music on the same phone and check that it plays music and has a <strong>Remote API</strong> setting.</p><a href="https://github.com/MetrolistGroup/Metrolist">Get Metrolist Music</a></li>
       <li><h3>Enable Remote API in Metrolist</h3><p>In Metrolist, open <strong>Settings → Remote API</strong> and enable it. Note the port. Tap <strong>Add client</strong>, name it MetroPlayer, grant playback and library access, and copy its client token. Grant editing or download access if you intend to use those features. Leave <strong>Allow other devices</strong> and <strong>MCP adapter</strong> off.</p></li>
       <li><h3>Enter the token and port in Zepp</h3><p>In Zepp, open your paired watch’s installed apps and choose <strong>MetroPlayer → Settings</strong>. Tap <strong>Add client token</strong> or <strong>Replace client token</strong> and paste the token. Enter the port shown by Metrolist as digits only. For an address ending in <code>:18765/api/v1</code>, enter <code>18765</code>. MetroPlayer defaults to <code>8765</code>.</p></li>
       <li><h3>Play a song from the watch</h3><p>Keep Metrolist open on your phone. Open MetroPlayer on the watch, tap <strong>Retry</strong> if prompted, then open <strong>Playlists</strong>, choose a playlist and tap <strong>Play</strong>. Open <strong>Player</strong> to pause, resume or skip.</p></li>
@@ -84,7 +146,9 @@
   </section>
 
   <section id="updates">
-    <h2>What changed in 0.7.2</h2>
+    <h2>What changed in 0.7.3</h2>
+    <p>Check your version in Library → Connection. This preview reduces repeated song data, skips redundant seek bar updates and suspends cover retries while you browse other screens.</p>
+    <h3>Previous fixes in 0.7.2</h3>
     <ul class="changes">
       <li>Stops pending playback actions when a track changes during rapid taps.</li>
       <li>Refreshes playlists when opened and reuses the loaded list for paging.</li>
@@ -92,7 +156,7 @@
       <li>Reuses temporary artwork files and keeps up to eight covers on the watch.</li>
       <li>Adds first-time setup help and clearer Bluetooth, token and API errors.</li>
     </ul>
-    <p class="muted">This guide covers 0.7.2. Check Zepp for the version available for your watch.</p>
+    <p class="muted">This guide covers 0.7.3. Check Zepp for the version available for your watch.</p>
   </section>
 
   <section id="privacy">

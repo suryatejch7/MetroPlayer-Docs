@@ -62,3 +62,20 @@ footer { border-bottom: 0; border-top: 1px solid var(--edge); }
   .matrix dt { padding-bottom: 0; }
   .matrix dd { border-top: 0; padding-top: .3rem; }
 }
+.installer { display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr); align-items:center; gap:1.6rem; }
+.installer label { font-weight:700; }
+.installer select { display:block; width:100%; margin:.5rem 0 1.25rem; background:var(--panel); border:1px solid var(--coral); color:var(--ink); font:inherit; padding:.75rem; border-radius:.6rem; }
+.installer ol { padding-left:1.35rem; }
+.installer li { margin:.55rem 0; }
+.installer li::marker { color:var(--coral); font-weight:700; }
+#code img { max-width:17rem; border-radius:.75rem; image-rendering:pixelated; }
+#code img[hidden] { display:none; }
+#code figcaption { margin:.65rem auto .25rem; }
+@media (max-width:43rem) {
+  .installer { display:flex; flex-direction:column; }
+  .installer > div { display:contents; }
+  .installer { gap:.65rem; align-items:stretch; }
+  .installer select { margin:0; }
+  .installer figure { order:1; }
+  .installer ol, .installer p, .installer > div > a { order:2; }
+}
