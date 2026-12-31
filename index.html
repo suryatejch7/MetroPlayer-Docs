@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Set up MetroPlayer on your Amazfit watch and control Metrolist Music on Android. Includes compatibility, troubleshooting and release notes.">
+<meta name="theme-color" content="#101014">
+<title>MetroPlayer · Setup and support</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#"><img src="assets/icon.png" width="32" height="32" alt=""> MetroPlayer</a>
+    <nav aria-label="Main navigation"><a href="#setup">Setup</a><a href="#troubleshooting">Troubleshooting</a><a href="#updates">Updates</a></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" aria-labelledby="title">
+    <div>
+      <p class="eyebrow">Amazfit + Metrolist Music</p>
+      <h1 id="title">Control your music from your wrist</h1>
+      <p class="lede">Browse playlists, pick a song, and control Metrolist Music on your Android phone. Audio plays through your phone or its connected headphones or speakers.</p>
+      <div class="actions"><a class="button" href="#setup">Set up MetroPlayer</a><a href="#compatibility">Check feature availability</a></div>
+    </div>
+    <figure><img src="assets/player.png" alt="MetroPlayer Now Playing screen with track details and playback buttons" width="360" height="360"><figcaption>Now Playing with sample music data</figcaption></figure>
+  </section>
+
+  <section id="setup">
+    <h2>Set up MetroPlayer</h2>
+    <ol class="steps">
+      <li><h3>Pair your watch and install the apps</h3><p>Pair a supported Amazfit watch with Zepp on Android. MetroPlayer requires Zepp OS <strong>API level 3.0 or later</strong>. Install MetroPlayer from your watch’s app store when it’s available for your device and region. Install Metrolist Music on the same phone and check that it plays music and has a <strong>Remote API</strong> setting.</p><a href="https://github.com/MetrolistGroup/Metrolist">Get Metrolist Music</a></li>
+      <li><h3>Enable Remote API in Metrolist</h3><p>In Metrolist, open <strong>Settings → Remote API</strong> and enable it. Note the port. Tap <strong>Add client</strong>, name it MetroPlayer, grant playback and library access, and copy its client token. Grant editing or download access if you intend to use those features. Leave <strong>Allow other devices</strong> and <strong>MCP adapter</strong> off.</p></li>
+      <li><h3>Enter the token and port in Zepp</h3><p>In Zepp, open your paired watch’s installed apps and choose <strong>MetroPlayer → Settings</strong>. Tap <strong>Add client token</strong> or <strong>Replace client token</strong> and paste the token. Enter the port shown by Metrolist as digits only. For an address ending in <code>:18765/api/v1</code>, enter <code>18765</code>. MetroPlayer defaults to <code>8765</code>.</p></li>
+      <li><h3>Play a song from the watch</h3><p>Keep Metrolist open on your phone. Open MetroPlayer on the watch, tap <strong>Retry</strong> if prompted, then open <strong>Playlists</strong>, choose a playlist and tap <strong>Play</strong>. Open <strong>Player</strong> to pause, resume or skip.</p></li>
+    </ol>
+  </section>
+
+  <section id="using">
+    <h2>Using the watch</h2>
+    <div class="cards">
+      <article><h3>Player</h3><p>Tap the title for song details or tap elapsed time to see time remaining. Drag the progress bar to seek when supported. Star a track to save it as a watch favourite. Use <strong>Track options → Like track</strong> to like it in Metrolist when available.</p></article>
+      <article><h3>Playlists</h3><p>Play or shuffle a playlist. Select a song to play it alone or continue through the list. Reopen a playlist to see phone edits. Removing a song from an editable playlist can remove every copy of it.</p></article>
+      <article><h3>Library and Controls</h3><p>Search, access favourites and pinned playlists, and check the connection from Library. The Controls menu can offer volume, sleep timer and Up next. Use the Player tab to return to Now Playing.</p></article>
+    </div>
+  </section>
+
+  <section id="compatibility">
+    <h2>Feature availability</h2>
+    <p>Your Metrolist build and client permissions determine which controls appear. Stable and nightly builds can expose different operations. After updating Metrolist or changing permissions, open <strong>Library → Connection → Check again</strong> on the watch.</p>
+    <dl class="matrix">
+      <dt>Playback and playlists</dt><dd>Requires the basic playback and playlist operations. Remote API must be enabled.</dd>
+      <dt>Seek, volume, repeat, shuffle toggle and speed</dt><dd>Requires <code>set_playback</code>. Seeking also needs a track with a known duration.</dd>
+      <dt>Up next</dt><dd>Requires <code>get_queue</code> for browsing. Editing and playing from the queue require their respective operations.</dd>
+      <dt>Search, lyrics, radio and sleep timer</dt><dd>Depend on the corresponding operations. Wider search requires <code>search_catalog</code>. Current-line lyrics need timestamps.</dd>
+      <dt>Likes, library edits and downloads</dt><dd>Depend on the operation and its client permissions. Downloaded tracks stay on the phone.</dd>
+    </dl>
+    <p><a href="https://github.com/MetrolistGroup/Metrolist/blob/main/docs/remote-api.md">Metrolist Remote API reference</a></p>
+  </section>
+
+  <section id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <details open><summary>Metrolist won’t respond or resume after a long pause</summary><p>Unlock the phone, reopen Metrolist, check that Remote API is enabled and confirm both apps use the same port. On the watch, tap <strong>Retry</strong> and then <strong>Play</strong>. Android can stop Metrolist while idle. The optional recovery below can help reopen it.</p></details>
+    <details><summary>No Remote API setting</summary><p>Check that your installed Metrolist build includes Remote API. A stable build that includes the feature is sufficient.</p></details>
+    <details><summary>Invalid token or access denied</summary><p>For an invalid token, create or copy a client token in Metrolist and replace it in Zepp. For access denied, check the client’s permissions in Metrolist.</p></details>
+    <details><summary>Bluetooth disconnected or Zepp timed out</summary><p>Open Zepp on the phone, reconnect the watch and retry. Check that Zepp shows the watch as connected.</p></details>
+    <details><summary>Seek, volume or queue controls are missing</summary><p>Open <strong>Library → Connection → Check again</strong>. Verify the phone build and the permissions granted to the client. Some commands are available only in builds that expose the expanded API.</p></details>
+    <details><summary>Playback changed, track changed, or a tap went unconfirmed</summary><p>Check the current track and play state before tapping again. Version 0.7.2 stops follow-up commands when it detects a different track. If you still see the older “Playback changed” warning, check which version is installed in Zepp.</p></details>
+    <details><summary>Playlist changes or artwork are missing</summary><p>Reopen a playlist to refresh it, or use <strong>Refresh</strong> where available. For artwork, check <strong>Download cover art</strong> in Zepp and confirm the phone has internet access. MetroPlayer uses built-in artwork when a cover is unavailable.</p></details>
+    <details><summary>What information should I include in a bug report?</summary><p>Include the watch model and firmware, Android version, MetroPlayer version, Metrolist build, exact error and steps to reproduce. Remove client tokens and recovery paths from logs and screenshots.</p></details>
+  </section>
+
+  <section id="recovery">
+    <h2>Optional MacroDroid recovery</h2>
+    <p>With MetroPlayer 0.7.1 or later, <strong>Retry</strong> can ask MacroDroid to reopen Metrolist when its API is unreachable. Android may block the launch while the phone is locked.</p>
+    <details><summary>Set up local recovery</summary><ol>
+      <li>Create a macro with the <strong>HTTP Server Request</strong> trigger. Use local port <code>8080</code>, GET if requested, and a separate random path of 32 letters or digits. Restrict access to localhost where available. Keep your Metrolist API on a different port.</li>
+      <li>Choose <strong>Launch Application → Metrolist</strong>. Save and enable the macro. If prompted, set a prompt HTTP 200 response. Test by opening <code>http://127.0.0.1:8080/YOUR_RANDOM_PATH</code> on the phone with your own path.</li>
+      <li>In Zepp, paste just the path into <strong>MacroDroid recovery path</strong>. Use a different value from your Metrolist token. If the listener is accessible over Wi-Fi, use it on a trusted network and keep the port off the public internet.</li>
+      <li>Test Retry when Metrolist is closed, first with the phone unlocked and then locked. Once it reconnects, tap Play when ready. Use <strong>Disable MacroDroid recovery</strong> in Zepp and turn off the macro and listener to remove recovery.</li>
+    </ol></details>
+  </section>
+
+  <section id="updates">
+    <h2>What changed in 0.7.2</h2>
+    <ul class="changes">
+      <li>Stops pending playback actions when a track changes during rapid taps.</li>
+      <li>Refreshes playlists when opened and reuses the loaded list for paging.</li>
+      <li>Rejects using your Metrolist token as the MacroDroid recovery path.</li>
+      <li>Reuses temporary artwork files and keeps up to eight covers on the watch.</li>
+      <li>Adds first-time setup help and clearer Bluetooth, token and API errors.</li>
+    </ul>
+    <p class="muted">This guide covers 0.7.2. Check Zepp for the version available for your watch.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy and disconnecting</h2>
+    <p>Zepp stores the token and uses it to authorize local requests to Metrolist on the phone. Optional artwork lookups can send album, artist or track identifiers to external artwork services.</p>
+    <p>To disconnect, select <strong>Remove saved token</strong> in Zepp and revoke the client in Metrolist. Turn off the MacroDroid macro and listener if you enabled them.</p>
+    <a href="privacy.html">Read the privacy statement</a>
+  </section>
+</main>
+<footer><div class="wrap foot"><a href="#">MetroPlayer</a><a href="#setup">Back to setup</a></div></footer>
+</body>
+</html>
