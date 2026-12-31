@@ -6,7 +6,7 @@ const caption = panel.querySelector('figcaption')
 const save = panel.querySelector('a')
 
 function showCode() {
-  if (Date.now() >= 1798923756000) {
+  if (Date.now() >= 1798924359000) {
     watch.disabled = true
     save.hidden = true
     image.hidden = true
@@ -24,11 +24,11 @@ function showCode() {
     if (!key) return
     caption.textContent = name + ' · Scan in Zepp'
     save.href = image.src
-    save.download = 'MetroPlayer-0.7.4-' + name + '.png'
+    save.download = 'MetroPlayer-0.7.5-' + name + '.png'
     save.hidden = false
   }
   image.onerror = () => { caption.textContent = 'QR unavailable. Reload this page and try again.' }
-  image.src = key ? 'install/074/' + key + '.png' : 'assets/player.png'
+  image.src = key ? 'install/075/' + key + '.png' : 'assets/player.png'
 }
 watch.addEventListener('change', () => {
   showCode()

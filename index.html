@@ -29,7 +29,7 @@
   </section>
 
   <section id="download">
-    <p class="eyebrow">Free · Android · Preview 0.7.4</p>
+    <p class="eyebrow">Free · Android · Preview 0.7.5</p>
     <h2>Install on your watch</h2>
     <div class="installer">
       <div>
@@ -78,9 +78,9 @@
         <ol>
           <li>Pair your watch in Zepp. Go to <strong>Profile → Settings → About</strong> and tap the Zepp icon seven times.</li>
           <li>Open <strong>Developer Mode → Scan</strong> in Zepp. Scan the model QR from another screen and confirm installation.</li>
-          <li>Check <strong>Library → Connection</strong> for version 0.7.4, then <a href="#setup">connect Metrolist</a>.</li>
+          <li>Check <strong>Library → Connection</strong> for version 0.7.5, then <a href="#setup">connect Metrolist</a>.</li>
         </ol>
-        <p class="muted">This preview is available until 02 Jan 2027, 21:02 UTC. Always scan a fresh code from this page. Installation may vary by firmware and Zepp version. If your model is missing or the scan fails, check the Zepp App Store for MetroPlayer.</p>
+        <p class="muted">This preview is available until 02 Jan 2027, 21:12 UTC. Always scan a fresh code from this page. Installation may vary by firmware and Zepp version. If your model is missing or the scan fails, check the Zepp App Store for MetroPlayer.</p>
         <a href="install/share.png" download="MetroPlayer-Download.png">Save QR to share this page</a>
       </div>
       <figure id="code" aria-live="polite">
@@ -89,7 +89,7 @@
         <a hidden download>Save install QR</a>
       </figure>
     </div>
-    <script src="install/picker.js?v=1798923756"></script>
+    <script src="install/picker.js?v=1798924359"></script>
   </section>
 
   <section id="setup">
@@ -107,7 +107,7 @@
     <div class="cards">
       <article><h3>Player</h3><p>Tap the title for song details or tap elapsed time to see time remaining. Drag the progress bar to seek when supported. Star a track to save it as a watch favourite. Use <strong>Track options → Like track</strong> to like it in Metrolist when available.</p></article>
       <article><h3>Playlists</h3><p>Play or shuffle a playlist. Select a song to play it alone or continue through the list. Reopen a playlist to see phone edits. Removing a song from an editable playlist can remove every copy of it.</p></article>
-      <article><h3>Library and Controls</h3><p>Search, access favourites and pinned playlists, and check the connection from Library. The Controls menu can offer volume, sleep timer and Up next. Use the Player tab to return to Now Playing.</p></article>
+      <article><h3>Library and Controls</h3><p>Search, access favourites and pinned playlists, and check the connection from Library. Open Controls for Volume and Up next, followed by Shuffle, Repeat, Speed and Sleep. Tap −10 s or +10 s to jump, or Seek to enter seconds. Available tiles depend on Metrolist. Use the Player tab to return to Now Playing.</p></article>
     </div>
   </section>
 
@@ -148,7 +148,9 @@
   </section>
 
   <section id="updates">
-    <h2>What changed in 0.7.4</h2>
+    <h2>What changed in 0.7.5</h2>
+    <p>Controls now fits on one screen. Tap a tile to adjust playback or open the queue. The watch highlights active shuffle and repeat modes.</p>
+    <h3>Previous fixes in 0.7.4</h3>
     <p>With MacroDroid configured, a stalled resume can now reopen Metrolist once. MetroPlayer checks the selected track before retrying. It leaves your queue intact and adds no background checks.</p>
     <h3>Previous fixes in 0.7.3</h3>
     <p>Retry can take over a pending connection check. After MacroDroid replies, the watch checks twice if needed while Metrolist starts.</p>
@@ -161,13 +163,13 @@
       <li>Reuses temporary artwork files and keeps up to eight covers on the watch.</li>
       <li>Adds first-time setup help and clearer Bluetooth, token and API errors.</li>
     </ul>
-    <p class="muted">This guide covers 0.7.4. Check Zepp for the version available for your watch.</p>
+    <p class="muted">This guide covers 0.7.5. Check Zepp for the version available for your watch.</p>
   </section>
 
   <section id="privacy">
     <h2>Privacy and disconnecting</h2>
     <p>Zepp stores the token and uses it to authorize local requests to Metrolist on the phone. Optional artwork lookups can send album, artist or track identifiers to external artwork services.</p>
-    <p>The latest 0.7.4 preview reports watch model, version, controls and broad error categories from first launch. Supabase logs source IPs separately from the daily counts. Turn off future reports under <strong>Library → Diagnostics</strong>. Earlier builds without that menu do not report.</p>
+    <p>The latest 0.7.5 preview reports watch model, version, controls and broad error categories from first launch. Supabase logs source IPs separately from the daily counts. Turn off future reports under <strong>Library → Diagnostics</strong>. Earlier builds without that menu do not report.</p>
     <p>To disconnect, select <strong>Remove saved token</strong> in Zepp and revoke the client in Metrolist. Turn off the MacroDroid macro and listener if you enabled them.</p>
     <a href="privacy.html">Read the privacy statement</a>
   </section>
