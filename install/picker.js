@@ -5,6 +5,13 @@ const caption = panel.querySelector('figcaption')
 const save = panel.querySelector('a')
 
 function showCode() {
+  if (Date.now() >= 1798882129000) {
+    watch.disabled = true
+    save.hidden = true
+    image.hidden = true
+    caption.textContent = 'Preview closed. Check the Zepp App Store for MetroPlayer.'
+    return
+  }
   const name = watch.selectedOptions[0].text
   const key = watch.value
   save.hidden = true
