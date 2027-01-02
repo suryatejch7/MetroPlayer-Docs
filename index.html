@@ -73,14 +73,14 @@
 <option value="m8126727">Cheetah Pro Kelvin Kiptum</option>
 <option value="m9830656">Rome</option>
         </select>
-        <p class="muted">Diagnostics start on first launch. Tap the three-second notice to dismiss it. Turn off future reports in <strong>Library → Diagnostics</strong> on the watch.</p>
+        <p class="muted">Diagnostics start on first launch. Tap the three-second notice to dismiss it. Turn off future reports in <strong>Library → Settings → Diagnostics</strong> on the watch.</p>
         <noscript>Enable JavaScript to select a model and display its QR code.</noscript>
         <ol>
           <li>Pair your watch in Zepp. Go to <strong>Profile → Settings → About</strong> and tap the Zepp icon seven times.</li>
           <li>Open <strong>Developer Mode → Scan</strong> in Zepp. Scan the model QR from another screen and confirm installation.</li>
-          <li>Check <strong>Library → Connection</strong> for version 0.7.6, then <a href="#setup">connect Metrolist</a>.</li>
+          <li>Check <strong>Library → Settings → Connection</strong> for version 0.7.6, then <a href="#setup">connect Metrolist</a>.</li>
         </ol>
-        <p class="muted">This preview is available until 02 Jan 2027, 21:24 UTC. Always scan a fresh code from this page. Installation may vary by firmware and Zepp version. If your model is missing or the scan fails, check the Zepp App Store for MetroPlayer.</p>
+        <p class="muted">This preview is available until 04 Jan 2027, 21:18 UTC. Always scan a fresh code from this page. Installation may vary by firmware and Zepp version. If your model is missing or the scan fails, check the Zepp App Store for MetroPlayer.</p>
         <a href="install/share.png" download="MetroPlayer-Download.png">Save QR to share this page</a>
       </div>
       <figure id="code" aria-live="polite">
@@ -89,7 +89,7 @@
         <a hidden download>Save install QR</a>
       </figure>
     </div>
-    <script src="install/picker.js?v=1798925082"></script>
+    <script src="install/picker.js?v=1799097509"></script>
   </section>
 
   <section id="setup">
@@ -106,14 +106,21 @@
     <h2>Using the watch</h2>
     <div class="cards">
       <article><h3>Player</h3><p>Tap the title for song details or tap elapsed time to see time remaining. Drag the progress bar to seek when supported. Star a track to save it as a watch favourite. Use <strong>Track options → Like track</strong> to like it in Metrolist when available.</p></article>
-      <article><h3>Playlists</h3><p>Play or shuffle a playlist. Select a song to play it alone or continue through the list. Reopen a playlist to see phone edits. Removing a song from an editable playlist can remove every copy of it.</p></article>
-      <article><h3>Library and Controls</h3><p>Search, access favourites and pinned playlists, and check the connection from Library. Open Controls for Volume and Up next, followed by Shuffle, Repeat, Speed and Sleep. Tap −10 s or +10 s to jump, or Seek to enter seconds. Available tiles depend on Metrolist. Use the Player tab to return to Now Playing.</p></article>
+      <article><h3>Playlists</h3><p>Play or shuffle a playlist. Select a song to play it alone or continue through the list. Tap <strong>Refresh</strong> to reconnect and reload playlists. Removing a song from an editable playlist can remove every copy of it.</p></article>
+      <article><h3>Library and Controls</h3><p>Find search, favourites, pinned playlists and Settings in Library. Open Controls for Volume and Up next, followed by Shuffle, Repeat, Speed and Sleep. Tap −10 s or +10 s to jump, or Seek to enter seconds. Available tiles depend on Metrolist. Use the Player tab to return to Now Playing.</p></article>
     </div>
+  </section>
+
+  <section id="settings">
+    <h2>Make buttons easier to read</h2>
+    <p>Open <strong>Library → Settings → Display size</strong> and choose <strong>Enlarged</strong> for bigger buttons and labels. Under <strong>Color</strong>, pick Coral, Mint, Sky or Lilac. The watch remembers both choices.</p>
+    <img src="assets/display-sizes.png" width="960" height="612" style="display:block;width:100%;max-width:44rem;height:auto;margin:auto;border-radius:.75rem" alt="Bip Max Controls preview comparing Normal in Coral with Enlarged in Mint" loading="lazy">
+    <p>Connection, Quick controls and Diagnostics are also in Settings. Scroll down to see all five options. On older builds, look for Connection and Diagnostics directly in Library.</p>
   </section>
 
   <section id="compatibility">
     <h2>Feature availability</h2>
-    <p>Your Metrolist build and client permissions determine which controls appear. Stable and nightly builds can expose different operations. After updating Metrolist or changing permissions, open <strong>Library → Connection → Check again</strong> on the watch.</p>
+    <p>Your Metrolist build and client permissions determine which controls appear. Stable and nightly builds can expose different operations. After updating Metrolist or changing permissions, open <strong>Library → Settings → Connection → Check again</strong> on the watch.</p>
     <dl class="matrix">
       <dt>Playback and playlists</dt><dd>Requires the basic playback and playlist operations. Remote API must be enabled.</dd>
       <dt>Seek, volume, repeat, shuffle toggle and speed</dt><dd>Requires <code>set_playback</code>. Seeking also needs a track with a known duration.</dd>
@@ -131,9 +138,9 @@
     <details><summary>Invalid token or access denied</summary><p>For an invalid token, create or copy a client token in Metrolist and replace it in Zepp. For access denied, check the client’s permissions in Metrolist.</p></details>
     <details><summary>Bluetooth disconnected or Zepp timed out</summary><p>Open Metrolist first and check Remote API. If Bluetooth is disconnected, reconnect the watch in Zepp and try again.</p></details>
     <details><summary>Songs reappear after clearing Up next</summary><p>Clear queue keeps the current song. MetroPlayer checks the phone queue after the edit. If similar songs appear, check <strong>Auto load more</strong> in Metrolist. If verification failed, use Refresh to check the queue before clearing again.</p></details>
-    <details><summary>Seek, volume or queue controls are missing</summary><p>Open <strong>Library → Connection → Check again</strong>. Verify the phone build and the permissions granted to the client. Some commands are available only in builds that expose the expanded API.</p></details>
+    <details><summary>Seek, volume or queue controls are missing</summary><p>Open <strong>Library → Settings → Connection → Check again</strong>. Verify the phone build and the permissions granted to the client. Some commands are available only in builds that expose the expanded API.</p></details>
     <details><summary>Playback changed, track changed, or a tap went unconfirmed</summary><p>Check the current track and play state before tapping again. Version 0.7.2 stops follow-up commands when it detects a different track. If you still see the older “Playback changed” warning, check which version is installed in Zepp.</p></details>
-    <details><summary>Playlist changes or artwork are missing</summary><p>Reopen a playlist to refresh it, or use <strong>Refresh</strong> where available. For artwork, check <strong>Download cover art</strong> in Zepp and confirm the phone has internet access. MetroPlayer uses built-in artwork when a cover is unavailable.</p></details>
+    <details><summary>Playlist changes or artwork are missing</summary><p>Tap <strong>Playlists → Refresh</strong> and wait for the connection check. If Metrolist is asleep and you have set up MacroDroid, this also requests a wake-up. Reopen a playlist to see edited tracks. For artwork, check <strong>Download cover art</strong> in Zepp and confirm the phone has internet access. MetroPlayer uses built-in artwork when a cover is unavailable.</p></details>
     <details><summary>What information should I include in a bug report?</summary><p>Include the watch model and firmware, Android version, MetroPlayer version, Metrolist build, exact error and steps to reproduce. Remove client tokens and recovery paths from logs and screenshots.</p></details>
   </section>
 
@@ -150,14 +157,15 @@
 
   <section id="updates">
     <h2>What changed in 0.7.6</h2>
-    <p>Repeat one resets the progress bar when the song loops. Clear queue refreshes Up next in place and checks the result. Tap the cover or title for song details. Right swipes follow the watch’s normal navigation. Use the back arrow to move within MetroPlayer.</p>
+    <p>The latest preview adds <a href="#settings">larger controls and four colors</a>. Playlists → Refresh now runs the same connection check as Retry, including optional MacroDroid recovery.</p>
+    <p>Repeat one resets the progress bar when the song loops. Clear queue refreshes Up next in place and checks the result. Tap the cover or title for song details. Swipe right to go back one screen. On Player, Playlists and Library, a right swipe uses the watch’s default action.</p>
     <h3>Previous changes in 0.7.5</h3>
     <p>Controls now fits on one screen. Tap a tile to adjust playback or open the queue. The watch highlights active shuffle and repeat modes.</p>
     <h3>Previous fixes in 0.7.4</h3>
     <p>With MacroDroid configured, a stalled resume can now reopen Metrolist once. MetroPlayer checks the selected track before retrying. It leaves your queue intact and adds no background checks.</p>
     <h3>Previous fixes in 0.7.3</h3>
     <p>Retry can take over a pending connection check. After MacroDroid replies, the watch checks twice if needed while Metrolist starts.</p>
-    <p>Check your version in Library → Connection. This preview reduces repeated song data, skips redundant seek bar updates and suspends cover retries while you browse other screens.</p>
+    <p>Check your version in Library → Settings → Connection. This preview reduces repeated song data, skips redundant seek bar updates and suspends cover retries while you browse other screens.</p>
     <h3>Previous fixes in 0.7.2</h3>
     <ul class="changes">
       <li>Stops pending playback actions when a track changes during rapid taps.</li>
@@ -172,7 +180,7 @@
   <section id="privacy">
     <h2>Privacy and disconnecting</h2>
     <p>Zepp stores the token and uses it to authorize local requests to Metrolist on the phone. Optional artwork lookups can send album, artist or track identifiers to external artwork services.</p>
-    <p>The latest 0.7.6 preview reports watch model, version, controls and broad error categories from first launch. Supabase logs source IPs separately from the daily counts. Turn off future reports under <strong>Library → Diagnostics</strong>. Earlier builds without that menu do not report.</p>
+    <p>The latest 0.7.6 preview reports watch model, version, controls and broad error categories from first launch. Supabase logs source IPs separately from the daily counts. Turn off future reports under <strong>Library → Settings → Diagnostics</strong>. Earlier builds without that menu do not report.</p>
     <p>To disconnect, select <strong>Remove saved token</strong> in Zepp and revoke the client in Metrolist. Turn off the MacroDroid macro and listener if you enabled them.</p>
     <a href="privacy.html">Read the privacy statement</a>
   </section>

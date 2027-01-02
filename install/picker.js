@@ -6,7 +6,7 @@ const caption = panel.querySelector('figcaption')
 const save = panel.querySelector('a')
 
 function showCode() {
-  if (Date.now() >= 1798925082000) {
+  if (Date.now() >= 1799097509000) {
     watch.disabled = true
     save.hidden = true
     image.hidden = true
